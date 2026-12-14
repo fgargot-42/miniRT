@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/20 22:00:38 by fgargot           #+#    #+#             */
-/*   Updated: 2026/07/21 00:54:11 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/12/12 22:33:18 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define BVH_H
 
 # include "libft.h"
+# include "libft_array.h"
 
 # define BVH_DEPTH 24
 # define SAH_BINS 64

@@ -6,7 +6,7 @@
 /*   By: mabarrer <mabarrer@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 19:14:06 by fgargot           #+#    #+#             */
-/*   Updated: 2026/08/17 18:27:53 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/12/12 23:35:23 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,23 +15,29 @@
 #include "miniRT_bonus.h"
 #include <unistd.h>
 
-static t_material	*get_material(char *line, t_array materials)
+t_array	*find_mtl_array(t_object_model *obj);
+
+static t_material	*get_material(char *line, t_object_model *obj)
 {
 	char	**split;
 	size_t	i;
+	t_array	*materials;
 
 	split = ft_split_by_whitespace(line);
-	i = 0;
 	if (!split)
 		return (NULL);
-	while (i < materials.len)
+	materials = find_mtl_array(obj);
+	if (!materials)
+		return (NULL);
+	i = 0;
+	while (i < materials->len)
 	{
-		if (!ft_strcmp(((t_material *)materials.array[i])->name, split[1]))
+		if (!ft_strcmp(((t_material *)materials->array[i])->name, split[1]))
 			break ;
 		i++;
 	}
 	free_str_array(split);
-	return (materials.array[i]);
+	return (materials->array[i]);
 }
 
 bool	parse_obj_line(t_object_model *obj, char *line, char *obj_path,
@@ -47,9 +53,9 @@ bool	parse_obj_line(t_object_model *obj, char *line, char *obj_path,
 	if (line[ft_strlen(line) - 1] == '\n')
 		line[ft_strlen(line) - 1] = '\0';
 	if (!ft_strncmp(line, "mtllib", 6))
-		status = import_materials(line, &obj->materials, obj_path, ctx->mlx);
+		status = import_materials(line, obj, obj_path, ctx);
 	else if (!ft_strncmp(line, "usemtl", 6))
-		ctx->current_mat = get_material(line, obj->materials);
+		ctx->current_mat = get_material(line, obj);
 	else if (!ft_strncmp(line, "vn", 2))
 		status = parse_normal(line, &obj->vertex_normals, ctx->line_nb);
 	else if (!ft_strncmp(line, "vt", 2))
@@ -58,6 +64,9 @@ bool	parse_obj_line(t_object_model *obj, char *line, char *obj_path,
 		status = parse_vertex(line, &obj->vertices, ctx->line_nb);
 	else if (!ft_strncmp(line, "f", 1))
 		status = parse_face(line, obj, ctx->current_mat, ctx->line_nb);
+	if (!status)
+		ft_dprintf(2, "Error: Line %d: Parsing failed\n\t%s\n",
+				ctx->line_nb, line);
 	return (status);
 }
 
@@ -101,7 +110,7 @@ int	parse_obj_file(char *file, t_data *data, t_parser_ctx *ctx)
 
 	status = 1;
 	init_ctx(&obj_ctx, ctx, data);
-	init_object_model(&obj);
+	init_object_model(&obj, data);
 	split = rt_parser_split(file, (char []){9, 10, 11, 12, 13, ' ', '\0'});
 	if (!split)
 		return (0);
@@ -115,7 +124,6 @@ int	parse_obj_file(char *file, t_data *data, t_parser_ctx *ctx)
 	if (split[3])
 		status = parse_obj_tex_file(&obj, ctx->rt_path, split[3], data->mlx);
 	status &= parse_obj_elements(split, &obj_ctx, data->scene, &obj);
-	add_materials_to_scene(data->scene, obj.materials);
 	destroy_object_model(&obj);
 	free_str_array(split);
 	return (2 * status);

@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/26 22:50:06 by fgargot           #+#    #+#             */
-/*   Updated: 2026/08/13 19:08:47 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/12/12 22:34:10 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define PARSER_H
 
 # include "veclib.h"
+# include "libft_array.h"
 # include <stdbool.h>
 
 typedef struct s_scene	t_scene;
@@ -30,6 +31,7 @@ typedef struct s_parser_ctx
 	char		*rt_path;
 	void		*current_mat;
 	void		*mat_parse;
+	t_array		mtl_list;
 }	t_parser_ctx;
 
 // PARSING

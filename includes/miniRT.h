@@ -6,7 +6,7 @@
 /*   By: mabarrer <mabarrer@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 18:43:41 by fgargot           #+#    #+#             */
-/*   Updated: 2026/08/15 00:36:29 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/12/12 23:18:49 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,7 @@
 # include <math.h>
 # include "SDL2/SDL_scancode.h"
 # include "libft.h"
+# include "libft_array.h"
 
 typedef struct s_scene
 {

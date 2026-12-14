@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 20:27:33 by fgargot           #+#    #+#             */
-/*   Updated: 2026/08/17 18:35:49 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/12/12 23:13:14 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # include "veclib.h"
 # include "mlx.h"
 # include "libft.h"
+# include "libft_array.h"
 
 typedef struct s_parser_ctx	t_parser_ctx;
 
@@ -54,6 +55,7 @@ typedef struct s_material
 	double		opacity;
 	double		reflectance;
 }	t_material;
+
 
 typedef int					(*t_obj_parser_fc)(char *, t_material *, int);
 

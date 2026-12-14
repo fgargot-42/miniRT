@@ -6,18 +6,29 @@
 #    By: fgargot <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/29 18:52:27 by fgargot           #+#    #+#              #
-#    Updated: 2026/08/18 17:34:19 by fgargot          ###   ########.fr        #
+#    Updated: 2026/12/12 21:58:06 by fgargot          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
+#
+# Colors
+
+COLOR_RED='\e[0;31m'
+COLOR_GREEN='\e[0;32m'
+COLOR_PURPLE='\e[0;35m'
+COLOR_GREY='\e[0;37m'
+COLOR_RESET='\e[0m'
+
+MAKEFLAGS += --no-print-directory
 
 NAME = miniRT
-CFLAGS = -Wall -Wextra -Werror -O3 -march=native -flto -ffast-math -funroll-loops -MMD -MP
 ifeq ($(DEBUG), true)
 	CC = CCC_OVERRIDE_OPTIONS="\# O0 +-g" cc
 else
 	CC = cc
 endif
-
+OPTFLAGS = -O3 -march=native -flto -ffast-math -funroll-loops
+CFLAGS   = -Wall -Wextra -Werror -MMD -MP $(OPTFLAGS)
+LDFLAGS  = $(OPTFLAGS)
 CLINK = -lSDL2 -lm
 CLINK_BONUS = -lSDL2 -lm -lpthread
 SRCDIR = src
@@ -123,8 +134,11 @@ SRC_BONUS = $(SRC) \
 		lighting/opacity_bonus.c \
 		material/material_bonus.c \
 		material/texture_bonus.c \
-		parser/obj_parser/obj_parser_bonus.c \
 		parser/obj_parser/mat_parser_bonus.c \
+		parser/obj_parser/mat_parser_file_bonus.c \
+		parser/obj_parser/mat_parser_line_bonus.c \
+		parser/obj_parser/obj_parser_bonus.c \
+		parser/obj_parser/obj_parser_utils_bonus.c \
 		parser/obj_parser/parse_material_bonus.c \
 		parser/obj_parser/parse_material_props_bonus.c \
 		parser/obj_parser/parse_material_props2_bonus.c \
@@ -132,7 +146,6 @@ SRC_BONUS = $(SRC) \
 		parser/obj_parser/parse_obj_model_bonus.c \
 		parser/obj_parser/parser_texture_bonus.c \
 		parser/obj_parser/parser_texture_utils_bonus.c \
-		parser/obj_parser/obj_parser_utils_bonus.c \
 		parser/rt_parser/parser_bonus.c \
 		parser/rt_parser/parse_sky_bonus.c \
 		parser/rt_parser/parse_light_bonus.c \
@@ -167,33 +180,44 @@ OBJ_BONUS = $(addprefix $(OBJDIR)/,$(SRC_BONUS:.c=.o))
 all: $(NAME)
 
 manda: $(OBJ_MANDA) $(LIBFT) $(MLX)
-	$(CC) $(CFLAGS) $(CLINK) $(INCLUDE) $^ -o $(NAME)
+	@echo -e 🔗$(COLOR_PURPLE) linking $(NAME) $@ $(COLOR_RED)
+	@$(CC) $(LDFLAGS) $(CLINK) $^ -o $(NAME)
+	@echo -e 📚$(COLOR_GREEN) $(NAME) $@ built $(COLOR_RESET)
 
 bonus: $(OBJ_BONUS) $(LIBFT) $(MLX)
-	$(CC) $(CFLAGS) $(CLINK_BONUS) $(INCLUDE) $^ -o $(NAME)
+	@echo -e 🔗$(COLOR_PURPLE) linking $(NAME) $@ $(COLOR_RED)
+	@$(CC) $(LDFLAGS) $(CLINK_BONUS) $^ -o $(NAME)
+	@echo -e 📚$(COLOR_GREEN) $(NAME) $@ built $(COLOR_RESET)
 
 $(MLX):
-	make -j16 -C $(MLX_DIR) DEBUG=false
+	@echo -e ⛏$(COLOR_PURPLE) building $@ $(COLOR_RESET)
+	@make -j16 -C $(MLX_DIR) DEBUG=false
+	@echo -e 📚$(COLOR_GREEN) $@ built $(COLOR_RESET)
 
 $(LIBFT):
-	make -C $(LIBFT_DIR)
+	@echo -e ⛏$(COLOR_PURPLE) building $@ $(COLOR_RESET)
+	@make -C $(LIBFT_DIR)
+	@echo -e 📚$(COLOR_GREEN) $@ built $(COLOR_RESET)
 
-$(NAME): $(OBJ_MANDA) $(LIBFT) $(MLX) 
-	$(CC) $(CFLAGS) $(CLINK) $(INCLUDE) $^ -o $@ 
+$(NAME): manda
 
 $(OBJDIR)/%.o: $(SRCDIR)/%.c
-	mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
+	@echo -e 📜$(COLOR_PURPLE) compiling $< $(COLOR_RED)
+	@mkdir -p $(dir $@)
+	@$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
+	@echo -ne $(COLOR_RESET)
 
 clean:
-	rm -rf $(OBJDIR) $(OBJDIR)_debug
-	make -C $(MLX_DIR) clean
-	make -C $(LIBFT_DIR) clean
+	@rm -rf $(OBJDIR) $(OBJDIR)_debug
+	@make -C $(MLX_DIR) clean
+	@make -C $(LIBFT_DIR) clean
+	@echo -e $(COLOR_GREY) removed $(NAME) objects $(COLOR_RESET)
 
 fclean: clean
-	rm -f $(NAME)
-	make -C $(MLX_DIR) fclean
-	make -C $(LIBFT_DIR) fclean
+	@rm -f $(NAME)
+	@make -C $(MLX_DIR) fclean
+	@make -C $(LIBFT_DIR) fclean
+	@echo -e $(COLOR_GREY) removed $(NAME) objects $(COLOR_RESET)
 
 re: fclean all
 

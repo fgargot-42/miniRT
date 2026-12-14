@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/26 22:50:06 by fgargot           #+#    #+#             */
-/*   Updated: 2026/08/17 18:24:17 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/12/12 23:41:47 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ t_material	*create_material(t_data *data);
 int			parse_texture_file(char *param, t_texture **tex,
 				t_parser_ctx *ctx);
 void		add_triangles_to_scene(t_scene *scene, t_array triangles);
-void		add_materials_to_scene(t_scene *scene, t_array materials);
+void		add_materials_to_scene(t_scene *scene, t_array mtl_file_data);
 
 bool		process_obj_file(t_object_model *obj, char *obj_file,
 				t_parser_ctx *ctx);
@@ -41,5 +41,6 @@ char		**rt_parser_split(char *str, char const *sep);
 
 void		apply_illum(t_material *mat);
 int			strncmp_case_i(char const *str1, char const *str2, size_t n);
+void		free_mtl_file(void *mtl_file);
 
 #endif // PARSER_BONUS_H

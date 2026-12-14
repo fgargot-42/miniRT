@@ -6,7 +6,7 @@
 /*   By: mabarrer <mabarrer@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 18:43:41 by fgargot           #+#    #+#             */
-/*   Updated: 2026/08/18 21:21:09 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/12/14 17:48:53 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@
 # include <math.h>
 # include "SDL2/SDL_scancode.h"
 # include "libft.h"
+# include "libft_array.h"
 # include "material_bonus.h"
 
 typedef struct s_scene
@@ -48,6 +49,7 @@ typedef struct s_scene
 	t_bvh		*bvh;
 	int			bvh_display_level;
 	t_array		lights;
+	t_array		mtl_file_data;
 	t_object	*sky;
 	t_texture	*skybox;
 	t_array		mat;
@@ -75,6 +77,12 @@ typedef struct s_data
 	int			nb_threads;
 	int			rng_seed;
 }	t_data;
+
+typedef struct s_mtl_file
+{
+	char	*filepath;
+	t_array	material_array;
+}	t_mtl_file;
 
 // DISPLAY
 

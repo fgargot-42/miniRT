@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 22:00:30 by fgargot           #+#    #+#             */
-/*   Updated: 2026/08/17 18:23:57 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/12/12 23:17:04 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,8 @@ typedef struct s_object_model
 	t_array		vertices;
 	t_array		vertex_uv;
 	t_array		vertex_normals;
-	t_array		materials;
+	char		*mtl_file_path;
+	t_array		*materials;
 	t_array		triangles;
 	t_texture	*tex;
 }	t_object_model;
@@ -82,7 +83,7 @@ typedef struct s_object
 }	t_object;
 
 t_object	*create_object(void *object, t_obj_type type);
-void		init_object_model(t_object_model *obj);
+void		init_object_model(t_object_model *obj, t_data *data);
 void		destroy_object_model(t_object_model *obj);
 
 int			parse_obj_file(char *file, t_data *data, t_parser_ctx *ctx);
@@ -92,8 +93,8 @@ bool		parse_face(char *line, t_object_model *model, t_material *mat,
 bool		parse_vertex(char *line, t_array *vertices, int line_nb);
 bool		parse_normal(char *line, t_array *normal_array, int line_nb);
 bool		parse_texture(char *line, t_array *texture_array, int line_nb);
-int			import_materials(char *mtl_file, t_array *materials, char *obj_path,
-				mlx_context	mlx);
+int			import_materials(char *mtl_file, t_object_model *obj,
+				char *obj_path, t_parser_ctx *obj_ctx);
 int			parse_obj_tex_file(t_object_model *obj, char *rt_path,
 				char *tex_file, void *mlx);
 

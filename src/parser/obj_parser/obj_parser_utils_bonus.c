@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/08 21:05:51 by fgargot           #+#    #+#             */
-/*   Updated: 2026/08/10 22:31:33 by mabarrer         ###   ########.fr       */
+/*   Updated: 2026/12/12 23:44:32 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,10 +26,10 @@ void	add_triangles_to_scene(t_scene *scene, t_array triangles)
 	}
 }
 
-void	init_object_model(t_object_model *obj)
+void	init_object_model(t_object_model *obj, t_data *data)
 {
 	ft_bzero(obj, sizeof(obj));
-	obj->materials = ft_arraynew();
+	obj->materials = &data->scene->mtl_file_data;
 	obj->triangles = ft_arraynew();
 	obj->vertices = ft_arraynew();
 	obj->vertex_normals = ft_arraynew();
@@ -42,17 +42,24 @@ void	destroy_object_model(t_object_model *obj)
 	ft_arrayclear(&obj->vertices, free);
 	ft_arrayclear(&obj->vertex_normals, free);
 	ft_arrayclear(&obj->vertex_uv, free);
-	free(obj->materials.array);
 }
 
-void	add_materials_to_scene(t_scene *scene, t_array materials)
+void	add_materials_to_scene(t_scene *scene, t_array mtl_file_data)
 {
 	size_t	i;
+	size_t	j;
+	t_array	materials;
 
 	i = 0;
-	while (i < materials.len)
+	while (i < mtl_file_data.len)
 	{
-		ft_arrayadd_back(&scene->mat, materials.array[i], destroy_material);
+		materials = ((t_mtl_file *)mtl_file_data.array[i])->material_array;
+		j = 0;
+		while (j < materials.len)
+		{
+			ft_arrayadd_back(&scene->mat, materials.array[j], destroy_material);
+			j++;
+		}
 		i++;
 	}
 }
