@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 23:09:20 by fgargot           #+#    #+#             */
-/*   Updated: 2026/07/30 19:21:51 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/12/15 19:25:53 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,8 +31,7 @@ static bool	parse_face_values(char *line_split, t_object_model *model,
 		free_str_array(split_point);
 		return (false);
 	}
-	*vertex = vec3_add(*(t_vec3 *)model->vertices.array[i - 1],
-			model->position);
+	*vertex = *(t_vec3 *)model->vertices.array[i - 1];
 	i = 0;
 	if (split_point[1])
 		i = ft_atoi(split_point[1]);
@@ -79,7 +78,7 @@ static bool	parse_triangle_face(char **split, t_object_model *model,
 	{
 		tri->material = mat;
 		init_triangle_props(tri, mat);
-		ft_arrayadd_back(&model->triangles, tri, free_object);
+		ft_arrayadd_back(model->triangles, tri, free_object);
 		return (true);
 	}
 	free(tri);

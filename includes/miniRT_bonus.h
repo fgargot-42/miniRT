@@ -6,7 +6,7 @@
 /*   By: mabarrer <mabarrer@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 18:43:41 by fgargot           #+#    #+#             */
-/*   Updated: 2026/12/14 17:48:53 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/12/14 18:19:55 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,7 @@ typedef struct s_scene
 	int			bvh_display_level;
 	t_array		lights;
 	t_array		mtl_file_data;
+	t_array		object_comp;
 	t_object	*sky;
 	t_texture	*skybox;
 	t_array		mat;

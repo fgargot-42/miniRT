@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/12 22:38:22 by fgargot           #+#    #+#             */
-/*   Updated: 2026/12/14 17:55:21 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/12/15 21:23:38 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,8 @@ void	free_mtl_file(void *mtl_file)
 {
 	free(((t_mtl_file *)mtl_file)->filepath);
 	ft_arrayclear(&((t_mtl_file *)mtl_file)->material_array, NULL);
+	ft_bzero(mtl_file, sizeof(t_mtl_file));
+	free(mtl_file);
 }
 
 static int	material_parse_loop(t_object_model *obj, t_parser_ctx *ctx)

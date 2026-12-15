@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/11 17:55:52 by fgargot           #+#    #+#             */
-/*   Updated: 2026/12/12 23:42:23 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/12/15 00:26:59 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -132,6 +132,7 @@ bool	parse_scene(char *file, t_data *data)
 	parser_ctx.rt_path = get_directory_path(file);
 	parse_start_s = get_time();
 	status = parse_scene_loop(&parser_ctx);
+	add_objects_to_scene(data->scene);
 	add_materials_to_scene(data->scene, data->scene->mtl_file_data);
 	parse_end_s = get_time();
 	free(parser_ctx.rt_path);

@@ -6,7 +6,7 @@
 /*   By: mabarrer <mabarrer@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/07 19:14:06 by fgargot           #+#    #+#             */
-/*   Updated: 2026/12/12 23:35:23 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/12/15 20:16:06 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,25 +70,32 @@ bool	parse_obj_line(t_object_model *obj, char *line, char *obj_path,
 	return (status);
 }
 
-static bool	parse_obj_elements(char **split, t_parser_ctx *ctx,
-		t_scene *scene, t_object_model *obj)
-{
-	bool	status;
-	char	*line;
-	char	*obj_file;
+//static bool	get_obj_file_content(
 
-	obj_file = split[2];
+static bool	parse_obj_elements(char **split, t_parser_ctx *ctx,
+		t_scene *scene)
+{
+	bool			status;
+	char			*obj_file;
+	t_object_comp	*obj_comp;
+	t_vec3			position;
+
 	if (split[2][0] != '/')
 		obj_file = ft_strjoin(ctx->rt_path, split[2]);
-	ctx->fd = open_file_read(obj_file, "obj");
-	line = ft_strrchr(obj_file, '/');
-	if (line)
-		line[1] = '\0';
-	status = process_obj_file(obj, obj_file, ctx);
-	if (status)
-		add_triangles_to_scene(scene, obj->triangles);
-	if (obj_file != split[2])
-		free(obj_file);
+	else
+		obj_file = ft_strdup(split[2]);
+	obj_comp = get_object_comp(obj_file, scene);
+	if (!obj_comp)
+	{
+		printf("Parsing object file: %s\n", split[2]);
+		obj_comp = process_obj_file(obj_file, ctx);
+		if (!obj_comp)
+			return (false);
+		ft_arrayadd_back(&scene->object_comp, obj_comp, destroy_object_comp);
+	}
+	parse_vector(split[1], &position, "obj", ctx->line_nb);
+	status = add_new_position(obj_comp, position);
+	free(obj_file);
 	return (status);
 }
 
@@ -105,12 +112,9 @@ int	parse_obj_file(char *file, t_data *data, t_parser_ctx *ctx)
 {
 	int				status;
 	char			**split;
-	t_object_model	obj;
 	t_parser_ctx	obj_ctx;
 
-	status = 1;
 	init_ctx(&obj_ctx, ctx, data);
-	init_object_model(&obj, data);
 	split = rt_parser_split(file, (char []){9, 10, 11, 12, 13, ' ', '\0'});
 	if (!split)
 		return (0);
@@ -119,12 +123,7 @@ int	parse_obj_file(char *file, t_data *data, t_parser_ctx *ctx)
 		free_str_array(split);
 		return (0);
 	}
-	printf("Parsing object file: %s\n", split[2]);
-	parse_vector(split[1], &obj.position, "obj", ctx->line_nb);
-	if (split[3])
-		status = parse_obj_tex_file(&obj, ctx->rt_path, split[3], data->mlx);
-	status &= parse_obj_elements(split, &obj_ctx, data->scene, &obj);
-	destroy_object_model(&obj);
+	status = parse_obj_elements(split, &obj_ctx, data->scene);
 	free_str_array(split);
 	return (2 * status);
 }

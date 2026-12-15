@@ -6,7 +6,7 @@
 /*   By: mabarrer <mabarrer@42angouleme.fr>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 01:33:52 by fgargot           #+#    #+#             */
-/*   Updated: 2026/12/14 17:52:51 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/12/15 00:47:32 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,9 @@ static bool	init_scene_arrays(t_scene *scene)
 	scene->objects = ft_arraynew();
 	scene->lights = ft_arraynew();
 	scene->mat = ft_arraynew();
-	if (!scene->objects.array || !scene->lights.array || !scene->mat.array)
+	scene->object_comp = ft_arraynew();
+	if (!scene->objects.array || !scene->lights.array || !scene->mat.array
+			|| !scene->mtl_file_data.array || !scene->object_comp.array)
 		return (false);
 	return (true);
 }
@@ -80,6 +82,7 @@ void	free_scene(t_scene *scene, mlx_context mlx)
 	ft_arrayclear(&scene->bvh_objects, free_object);
 	ft_arrayclear(&scene->lights, free_object);
 	ft_arrayclear(&scene->mat, destroy_material);
+	ft_arrayclear(&scene->object_comp, destroy_object_comp);
 	if (scene->skybox)
 	{
 		if (scene->skybox->data)

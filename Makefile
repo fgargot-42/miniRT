@@ -6,7 +6,7 @@
 #    By: fgargot <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/29 18:52:27 by fgargot           #+#    #+#              #
-#    Updated: 2026/12/12 21:58:06 by fgargot          ###   ########.fr        #
+#    Updated: 2026/12/15 00:29:41 by fgargot          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 #
@@ -138,6 +138,7 @@ SRC_BONUS = $(SRC) \
 		parser/obj_parser/mat_parser_file_bonus.c \
 		parser/obj_parser/mat_parser_line_bonus.c \
 		parser/obj_parser/obj_parser_bonus.c \
+		parser/obj_parser/obj_parser_comp_bonus.c \
 		parser/obj_parser/obj_parser_utils_bonus.c \
 		parser/obj_parser/parse_material_bonus.c \
 		parser/obj_parser/parse_material_props_bonus.c \
