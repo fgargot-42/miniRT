@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/16 21:16:14 by fgargot           #+#    #+#             */
-/*   Updated: 2026/08/14 23:31:25 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/12/16 23:41:40 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@ void	init_display(char *rt_file, t_data *data)
 	mlx_window_create_info	info;
 
 	data->render_scale = 1;
+	data->render_distance = T_MAX;
 	data->ui.dragging_slider = -1;
 	data->ui.selected_light = 0;
 	data->ui.last_mouse_x = SLD_X + SLD_W / 2;

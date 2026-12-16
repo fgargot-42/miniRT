@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/01 22:44:49 by fgargot           #+#    #+#             */
-/*   Updated: 2026/08/15 02:06:14 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/12/17 00:17:51 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,10 @@ static void	move_camera(int scancode, t_data *data)
 	t_object		*cam;
 	t_vec3			fwd;
 	t_vec3			right;
+	double			scale;
 
 	cam = data->scene->cam;
+	scale = MOVE_STEP * (1 + 9 * (data->shift_hold)) / (1 + 9 * (data->ctrl_hold));
 	fwd = vec3_normalize(vec_reverse_matrix((t_vec3){{0, 0, 1}},
 				cam->props.transform_axis));
 	right = vec3_normalize(vec3_cross(fwd, w_up));
@@ -58,12 +60,16 @@ static void	update_control_state(int scancode, t_data *data)
 		data->scene->bvh_display_level--;
 	else if (scancode == 46 && data->scene->bvh_display_level < BVH_DEPTH)
 		data->scene->bvh_display_level++;
+	else if (scancode == SDL_SCANCODE_LSHIFT)
+		data->shift_hold = true;
+	else if (scancode == SDL_SCANCODE_LCTRL)
+		data->ctrl_hold = true;
 	else
 		return ;
 	draw(data);
 }
 
-static void	key_hook(int scancode, void *param)
+static void	key_hook_down(int scancode, void *param)
 {
 	t_data	*data;
 
@@ -77,11 +83,23 @@ static void	key_hook(int scancode, void *param)
 	update_control_state(scancode, data);
 }
 
+static void	key_hook_up(int scancode, void *param)
+{
+	t_data	*data;
+	
+	data = (t_data *)param;
+	if (scancode == SDL_SCANCODE_LSHIFT)
+		data->shift_hold = false;
+	else if (scancode == SDL_SCANCODE_LCTRL)
+		data->ctrl_hold = false;
+}
+
 void	attach_hooks(t_data *data)
 {
 	mlx_on_event(data->mlx, data->win, MLX_WINDOW_EVENT, window_hook,
 		data->mlx);
-	mlx_on_event(data->mlx, data->win, MLX_KEYDOWN, key_hook, data);
+	mlx_on_event(data->mlx, data->win, MLX_KEYDOWN, key_hook_down, data);
+	mlx_on_event(data->mlx, data->win, MLX_KEYUP, key_hook_up, data);
 	mlx_on_event(data->mlx, data->win, MLX_MOUSEDOWN, mouse_down_hook, data);
 	mlx_on_event(data->mlx, data->win, MLX_MOUSEUP, mouse_up_hook, data);
 	mlx_on_event(data->mlx, data->win, MLX_MOUSEWHEEL, mouse_wheel_hook, data);

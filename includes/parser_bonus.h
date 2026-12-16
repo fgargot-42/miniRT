@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/26 22:50:06 by fgargot           #+#    #+#             */
-/*   Updated: 2026/12/15 20:10:29 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/12/16 23:55:58 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,7 @@ t_object		*parse_triangle(char **line_split, t_parser_ctx *ctx);
 int				parse_optional_elements(char **params, t_object *obj,
 					t_parser_ctx *ctx, int i);
 int				parse_skybox(char *line, t_parser_ctx *ctx);
+int				parse_render_dist(char *line, t_parser_ctx *ctx);
 
 t_material		*create_material(t_data *data);
 int				parse_texture_file(char *param, t_texture **tex,

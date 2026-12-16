@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/22 17:40:03 by fgargot           #+#    #+#             */
-/*   Updated: 2026/08/17 18:26:58 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/12/17 00:14:43 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,14 +94,16 @@ static void	apply_specular(t_hit_record *rec, t_object *light, t_vec3 *result,
 	*result = vec3_add(*result, vec3_scale(light->color, spec * rec->specular));
 }
 
-t_vec3	shade(t_hit_record *rec, t_scene *scene, t_ray *ray)
+t_vec3	shade(t_hit_record *rec, t_data *data, t_ray *ray)
 {
 	t_hit_record	tmp;
 	t_vec3			res;
 	t_object		light;
 	size_t			i;
+	t_scene			*scene;
 
 	i = 0;
+	scene = data->scene;
 	tmp = *rec;
 	tmp.color = vec3_pow(vec3_scale(rec->color, 1.0 / 255.0), 2.2);
 	res = apply_ambient(tmp, scene->ambient);
@@ -119,6 +121,6 @@ t_vec3	shade(t_hit_record *rec, t_scene *scene, t_ray *ray)
 		i++;
 	}
 	rec->color = vec3_scale(vec3_clamp(vec3_pow(res, 1.0 / 2.2), 0, 1), 255);
-	ray_bounce(scene, rec, ray);
+	ray_bounce(data, rec, ray);
 	return (rec->color);
 }

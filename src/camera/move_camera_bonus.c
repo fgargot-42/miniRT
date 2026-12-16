@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/25 20:36:54 by fgargot           #+#    #+#             */
-/*   Updated: 2026/08/18 21:58:35 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/12/16 23:35:25 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,14 +29,17 @@ static void	rotate_camera(t_object *cam, t_vec2 mouse_delta)
 	cam->props.transform_axis = dr;
 }
 
-static void	translate_camera(t_object *cam, t_vec2 mouse_delta)
+static void	translate_camera(t_data *data, t_vec2 mouse_delta)
 {
 	static t_vec3	world_up = (t_vec3){{0, 1, 0}};
+	t_object		*cam;
 	t_vec3			cam_up;
 	t_vec3			forward;
 	t_vec3			right;
 
-	mouse_delta = vec2_scale(mouse_delta, CAMERA_SENS * 0.1);
+	cam = data->scene->cam;
+	mouse_delta = vec2_scale(mouse_delta, CAMERA_SENS * 0.1
+			* (1 + 9 * data->shift_hold) / (1 + 9 * data->ctrl_hold));
 	forward = vec3_normalize(vec_reverse_matrix((t_vec3){{0, 0, 1}},
 				cam->props.transform_axis));
 	right = vec3_normalize(vec3_cross(forward, world_up));
@@ -58,7 +61,7 @@ static int	move_camera(t_data *data, t_vec2 mouse_delta)
 	if (is_moving && data->r_click_hold)
 		rotate_camera(data->scene->cam, mouse_delta);
 	if (is_moving && data->w_click_hold)
-		translate_camera(data->scene->cam, mouse_delta);
+		translate_camera(data, mouse_delta);
 	draw(data);
 	if (!is_moving || (!data->w_click_hold && !data->r_click_hold))
 		return (0);

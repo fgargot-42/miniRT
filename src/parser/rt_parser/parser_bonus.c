@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/11 17:55:52 by fgargot           #+#    #+#             */
-/*   Updated: 2026/12/15 00:26:59 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/12/16 23:52:40 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,6 +105,8 @@ static int	parse_scene_loop(t_parser_ctx *ctx)
 			status = parse_obj_file(line, ctx->data, ctx);
 		else if (!ft_strncmp(line, "SB", 2))
 			status = parse_skybox(line, ctx);
+		else if (!ft_strncmp(line, "RD", 2))
+			status = parse_render_dist(line, ctx);
 		else
 			status = parse_line(line, ctx);
 		free(line);

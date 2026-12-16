@@ -6,7 +6,7 @@
 /*   By: mabarrer <mabarrer@student.42angouleme.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/21 18:43:41 by fgargot           #+#    #+#             */
-/*   Updated: 2026/12/14 18:19:55 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/12/17 00:16:28 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,9 +70,12 @@ typedef struct s_data
 	t_ui_info	ui;
 	bool		r_click_hold;
 	bool		w_click_hold;
+	bool		shift_hold;
+	bool		ctrl_hold;
 	bool		show_hud;
 	int			last_mouse_x;
 	int			last_mouse_y;
+	double		render_distance;
 	int			render_scale;
 	int			th_nb;
 	int			nb_threads;
@@ -109,7 +112,7 @@ void		open_inspector(t_data *data, t_hit_record hc,
 				double mouse_x, double mouse_y);
 mlx_color	vec3_to_color(t_vec3 v);
 t_vec3		draw_skybox(t_scene *scene, t_ray r);
-t_vec3		rt_cast(t_scene *scene, t_ray *r, t_object *obj_from,
+t_vec3		rt_cast(t_data *data, t_ray *r, t_object *obj_from,
 				int depth);
 
 // HOOKS
@@ -126,10 +129,10 @@ t_ray		camera_ray(t_object *cam, double x, double y);
 t_vec3		euler_to_direction(t_vec3 euler);
 
 // LIGHTING
-t_vec3		shade(t_hit_record *rec, t_scene *scene, t_ray *ray);
+t_vec3		shade(t_hit_record *rec, t_data *data, t_ray *ray);
 double		smoothstep(double min, double max, double value);
 void		apply_normal(t_ray *ray, t_hit_record *rec);
-void		ray_bounce(t_scene *scene, t_hit_record *rec, t_ray *ray);
+void		ray_bounce(t_data *data, t_hit_record *rec, t_ray *ray);
 t_vec3		srgb_to_linear(t_vec3 srgb);
 t_vec3		linear_to_srgb(t_vec3 linear_rgb);
 

@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/05 23:23:56 by fgargot           #+#    #+#             */
-/*   Updated: 2026/08/19 19:19:34 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/12/17 00:18:13 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,25 +65,27 @@ static void	apply_uv(t_hit_record *hc, bool is_bump)
 	}
 }
 
-t_vec3	rt_cast(t_scene *scene, t_ray *r, t_object *obj_from, int depth)
+t_vec3	rt_cast(t_data *data, t_ray *r, t_object *obj_from, int depth)
 {
 	t_vec3			color;
 	t_hit_record	hc;
 	t_vec3			shaded;
+	t_scene			*scene;
 
+	scene = data->scene;
 	ft_bzero(&hc, sizeof(t_hit_record));
 	hc.depth = depth;
 	color = scene->sky->color;
 	if (scene->skybox)
 		color = draw_skybox(scene, *r);
-	if (hit_scene(scene, r, T_MAX, &hc))
+	if (hit_scene(scene, r, data->render_distance, &hc))
 	{
 		if (!hc.object)
 			return (hc.color);
 		apply_uv(&hc, scene->bump);
 		if (obj_from == hc.object)
 			r->refraction = 1;
-		shaded = shade(&hc, scene, r);
+		shaded = shade(&hc, data, r);
 		if (scene->selected && hc.object == scene->selected && depth == 0)
 			color = apply_selection_rim(shaded, &hc, r);
 		else
@@ -112,7 +114,7 @@ static mlx_color	get_pixel_color(int x, int y, t_data *d,
 		else
 			r = camera_ray(d->scene->cam, x, y);
 		r.refraction = 1.0;
-		color = vec3_add(color, rt_cast(d->scene, &r, NULL, 0));
+		color = vec3_add(color, rt_cast(d, &r, NULL, 0));
 		i++;
 	}
 	color = vec3_scale(color, 1.0 / i);

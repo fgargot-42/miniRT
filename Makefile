@@ -6,7 +6,7 @@
 #    By: fgargot <marvin@42.fr>                     +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/05/29 18:52:27 by fgargot           #+#    #+#              #
-#    Updated: 2026/12/15 00:29:41 by fgargot          ###   ########.fr        #
+#    Updated: 2026/12/16 23:56:21 by fgargot          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 #
@@ -149,6 +149,7 @@ SRC_BONUS = $(SRC) \
 		parser/obj_parser/parser_texture_utils_bonus.c \
 		parser/rt_parser/parser_bonus.c \
 		parser/rt_parser/parse_sky_bonus.c \
+		parser/rt_parser/parse_render_dist_bonus.c \
 		parser/rt_parser/parse_light_bonus.c \
 		parser/rt_parser/parse_sphere_bonus.c \
 		parser/rt_parser/parse_plane_bonus.c \

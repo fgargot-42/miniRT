@@ -6,7 +6,7 @@
 /*   By: fgargot <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/05 23:23:56 by fgargot           #+#    #+#             */
-/*   Updated: 2026/12/02 19:50:02 by fgargot          ###   ########.fr       */
+/*   Updated: 2026/12/17 00:00:49 by fgargot          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,18 +32,20 @@ static mlx_color	apply_selection_rim(t_vec3 shaded, t_hit_record *hc,
 	return (vec3_to_color(vec3_clamp(result, 0.0, 255.0)));
 }
 
-static mlx_color	get_pixel_color(int x, int y, t_scene *scene,
-		int render_scale)
+static mlx_color	get_pixel_color(int x, int y, t_data *data)
 {
 	mlx_color		color;
 	t_ray			r;
 	t_hit_record	hc;
 	t_vec3			shaded;
+	t_scene			*scene;
 
+	scene = data->scene;
 	ft_bzero(&hc, sizeof(t_hit_record));
-	r = camera_ray(scene->cam, x + render_scale / 2, y + render_scale / 2);
+	r = camera_ray(scene->cam, x + data->render_scale / 2,
+			y + data->render_scale / 2);
 	color = vec3_to_color((t_vec3){{30, 30, 30}});
-	if (hit_scene(scene, &r, T_MAX, &hc))
+	if (hit_scene(scene, &r, data->render_distance, &hc))
 	{
 		if (!hc.object)
 			return (vec3_to_color(hc.color));
@@ -62,7 +64,7 @@ void	rt_draw_pixel(int x, int y, t_data *data)
 	int			i;
 	int			j;
 
-	color = get_pixel_color(x, y, data->scene, data->render_scale);
+	color = get_pixel_color(x, y, data);
 	i = 0;
 	while (i < data->render_scale)
 	{
